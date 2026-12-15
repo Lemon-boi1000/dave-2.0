@@ -1,5 +1,7 @@
 # Gem Runner (Dave 2.0)
 
+**[▶ Play in your browser](https://lemon-boi1000.github.io/dave-2.0/)**
+
 An original browser platformer in the classic DOS style, a rebuild of `dave-1.0-alpha`.
 Collect the gems, grab the trophy to unlock the door, and avoid fire, water and enemies.
 There are 3 levels and you have 3 lives. Pick up a gun to shoot enemies, or a jetpack to fly for 10 seconds.
