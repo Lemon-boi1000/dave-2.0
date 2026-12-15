@@ -13,8 +13,8 @@ const hits = (z, p) => p.x + 3 < z.x + z.w && z.x + 3 < p.x + p.w && p.y + 3 < z
 // BFS over every place the player can stand or fly to. Returns "r,c" -> a player state that touched that tile.
 function explore(level, from, zones = []) {
   const seen = new Set(), reached = new Map(), queue = [from];
-  while (queue.length) {
-    const p0 = queue.shift();
+  for (let i = 0; i < queue.length; i++) { // index, not shift(): shift() re-copies the whole queue each step
+    const p0 = queue[i];
     for (const a of ACTIONS) {
       const p = { ...p0 };
       let dead = false;
