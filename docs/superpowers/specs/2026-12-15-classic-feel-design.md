@@ -15,7 +15,7 @@ name, title screen or music. The alpha repo's `Images/` (ripped sprites) is not 
 ## Goals
 - Wide levels (about 100 x 10 tiles) with a camera that jumps half a screen near the edge, the DOS way.
 - Classic screen layout: score, level and lives along the top; a bottom bar showing the gun, the jetpack fuel, and
-  "GO THRU THE DOOR!" once the trophy is held.
+  "DOOR OPEN!" once the trophy is held (our own wording, not any game's).
 - Only the 16 EGA colours. Chunky art drawn in code at 2x pixel scale.
 - Classic movement: fixed-height jump, full air control, no momentum (the engine already works this way).
 - 5 original levels that get harder gradually, with a short bonus warp room (gems only) between levels.
