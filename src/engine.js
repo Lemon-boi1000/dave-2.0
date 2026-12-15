@@ -2,7 +2,7 @@
 // Level legend: # wall, P start, g gem, T trophy, D door, F fire, W water, J jetpack, G gun,
 // E enemy that patrols sideways, V enemy that patrols up and down.
 const TILE = 32;
-const GRAVITY = 0.5, JUMP_V = -10.5, MAX_FALL = 10, RUN = 3, JET_SPEED = 3, BULLET_SPEED = 8;
+const GRAVITY = 0.5, JUMP_V = -11, MAX_FALL = 10, RUN = 3, JET_SPEED = 3, BULLET_SPEED = 8;
 const PLAYER_W = 20, PLAYER_H = 28;
 const LIVES = 3, JET_FUEL = 600, DEATH_FRAMES = 60; // fuel and death pause in frames (60 = 1 s)
 
