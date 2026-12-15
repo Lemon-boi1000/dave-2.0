@@ -45,12 +45,12 @@ function moveBody(lv, b) {
   return { hitX, hitY };
 }
 
-function stepPlayer(lv, p, input) {
+function stepPlayer(lv, p, input, jumpV = JUMP_V) {
   p.vx = (input.right ? RUN : 0) - (input.left ? RUN : 0);
   if (p.vx) p.dir = Math.sign(p.vx);
   if (p.jet) p.vy = (input.down ? JET_SPEED : 0) - (input.up ? JET_SPEED : 0);
   else {
-    if (input.jump && p.onGround) p.vy = JUMP_V; // only from the ground: holding jump can't fly (alpha bug 2)
+    if (input.jump && p.onGround) p.vy = jumpV; // only from the ground: holding jump can't fly (alpha bug 2)
     p.vy = Math.min(p.vy + GRAVITY, MAX_FALL);
   }
   const { hitY } = moveBody(lv, p);
@@ -65,7 +65,8 @@ function newGame(levels) {
 }
 
 function loadLevel(g, i) {
-  Object.assign(g, { levelIndex: i, level: parseLevel(g.levels[i]), bullets: [], hasTrophy: false, hasGun: false, fuel: 0 });
+  // a room with no trophy (a warp room) has its door open from the start
+  Object.assign(g, { levelIndex: i, level: parseLevel(g.levels[i]), bullets: [], hasTrophy: !g.levels[i].join('').includes('T'), hasGun: false, fuel: 0 });
   g.enemies = g.level.enemies;
   spawn(g);
 }
@@ -138,4 +139,12 @@ function update(g, input) {
   return ev;
 }
 
-if (typeof module !== 'undefined') module.exports = { TILE, LIVES, JET_FUEL, DEATH_FRAMES, parseLevel, touched, stepPlayer, newGame, update };
+// DOS-style camera: it holds still, then jumps half a screen when the player nears an edge.
+function cameraX(cam, px, viewW, levelW) {
+  const max = Math.max(0, levelW - viewW);
+  while (px > cam + 0.8 * viewW && cam < max) cam = Math.min(cam + viewW / 2, max);
+  while (px < cam + 0.2 * viewW && cam > 0) cam = Math.max(cam - viewW / 2, 0);
+  return Math.min(Math.max(cam, 0), max);
+}
+
+if (typeof module !== 'undefined') module.exports = { TILE, LIVES, JET_FUEL, DEATH_FRAMES, JUMP_V, parseLevel, touched, moveBody, stepPlayer, newGame, update, cameraX };

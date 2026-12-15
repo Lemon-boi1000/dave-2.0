@@ -47,7 +47,7 @@ test('gems score 100 and disappear', () => {
 });
 
 test('door is locked until the trophy is taken, then moves to the next level', () => {
-  const g = E.newGame([room('D   '), room()]);
+  const g = E.newGame([room('D T '), room()]);
   run(g, { right: true }, 60);
   assert.strictEqual(g.levelIndex, 0, 'locked without trophy');
   const g2 = E.newGame([room('T D '), room()]);
@@ -122,3 +122,14 @@ test('jetpack flies up while it has fuel, then runs out', () => {
   E.update(g, { jetToggle: true });
   assert.ok(!g.player.jet, 'cannot turn on with no fuel');
 });
+
+test('door opens without a trophy in a room that has none', () => {
+  const g = E.newGame([room('  D ')]);
+  run(g, { right: true }, 60);
+  assert.strictEqual(g.state, 'won');
+});
+
+test('camera stays put while the player is mid-screen', () => assert.strictEqual(E.cameraX(0, 300, 640, 3200), 0));
+test('camera jumps half a screen past 80%', () => assert.strictEqual(E.cameraX(0, 520, 640, 3200), 320));
+test('camera clamps to the level end', () => assert.strictEqual(E.cameraX(2560, 3150, 640, 3200), 2560));
+test('camera follows a respawn far to the left', () => assert.strictEqual(E.cameraX(2560, 40, 640, 3200), 0));
