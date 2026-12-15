@@ -12,7 +12,8 @@ const hits = (z, p) => p.x + 3 < z.x + z.w && z.x + 3 < p.x + p.w && p.y + 3 < z
 
 // BFS over every place the player can stand or fly to. Returns "r,c" -> a player state that touched that tile.
 function explore(level, from, zones = []) {
-  const seen = new Set(), reached = new Map(), queue = [from];
+  const seen = new Set(), reached = new Map(), queue = [from], standYs = new Set();
+  reached.standYs = standYs; // heights the player can stand at, for the can-shoot check
   for (let i = 0; i < queue.length; i++) { // index, not shift(): shift() re-copies the whole queue each step
     const p0 = queue[i];
     for (const a of ACTIONS) {
@@ -20,6 +21,7 @@ function explore(level, from, zones = []) {
       let dead = false;
       for (let f = 0; f < 4 && !dead; f++) {
         E.stepPlayer(level, p, a, EASY_JUMP);
+        if (p.onGround) standYs.add(p.y);
         if (zones.some(z => hits(z, p))) dead = true;
         for (const t of E.touched(level, p)) {
           if (t.ch === 'F' || t.ch === 'W') dead = true;
@@ -69,6 +71,14 @@ LEVELS.forEach((rows, i) => {
   test(`${name}: every pickup is reachable with 80% of max jump height`, () => {
     const reached = explore(lv, g.player);
     for (const [r, c, ch] of find('gJGTD')) assert.ok(reached.has(r + ',' + c), `${ch} at row ${r} col ${c} unreachable`);
+  });
+
+  test(`${name}: every enemy can be shot from somewhere the player can stand`, () => {
+    const standYs = [...explore(lv, g.player).standYs];
+    for (const e of lv.enemies) {
+      const z = patrolZone(lv, e);
+      assert.ok(standYs.some(y => y + 10 < z.y + z.h && z.y < y + 14), `enemy at x ${e.x} flies above or below every bullet`);
+    }
   });
 
   test(`${name}: trophy and door reachable without crossing an enemy's patrol`, () => {

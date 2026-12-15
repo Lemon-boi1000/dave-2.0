@@ -3,6 +3,7 @@
 // E enemy that patrols sideways, V enemy that patrols up and down.
 const TILE = 32;
 const GRAVITY = 0.5, JUMP_V = -11, MAX_FALL = 10, RUN = 3, JET_SPEED = 3, BULLET_SPEED = 8;
+const BULLET_LIFE = 45; // frames; a miss on a wide level would otherwise lock the gun until it hit a far wall
 const PLAYER_W = 20, PLAYER_H = 28;
 const LIVES = 3, JET_FUEL = 600, DEATH_FRAMES = 60; // fuel and death pause in frames (60 = 1 s)
 
@@ -116,12 +117,12 @@ function update(g, input) {
   }
 
   if (input.fire && g.hasGun && g.bullets.length === 0) { // one bullet on screen at a time
-    g.bullets.push({ x: p.dir > 0 ? p.x + p.w : p.x - 8, y: p.y + 10, w: 8, h: 4, vx: BULLET_SPEED * p.dir, vy: 0 });
+    g.bullets.push({ x: p.dir > 0 ? p.x + p.w : p.x - 8, y: p.y + 10, w: 8, h: 4, vx: BULLET_SPEED * p.dir, vy: 0, life: BULLET_LIFE });
     ev.push('shoot');
   }
   g.bullets = g.bullets.filter(b => {
     b.x += b.vx;
-    if (hitsWall(g.level, b)) return false;
+    if (--b.life <= 0 || hitsWall(g.level, b)) return false;
     const i = g.enemies.findIndex(e => overlap(b, e));
     if (i < 0) return true;
     g.enemies.splice(i, 1);
@@ -147,4 +148,4 @@ function cameraX(cam, px, viewW, levelW) {
   return Math.min(Math.max(cam, 0), max);
 }
 
-if (typeof module !== 'undefined') module.exports = { TILE, LIVES, JET_FUEL, DEATH_FRAMES, JUMP_V, parseLevel, touched, moveBody, stepPlayer, newGame, update, cameraX };
+if (typeof module !== 'undefined') module.exports = { TILE, LIVES, JET_FUEL, BULLET_LIFE, DEATH_FRAMES, JUMP_V, parseLevel, touched, moveBody, stepPlayer, newGame, update, cameraX };

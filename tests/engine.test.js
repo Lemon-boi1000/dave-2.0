@@ -133,3 +133,12 @@ test('camera stays put while the player is mid-screen', () => assert.strictEqual
 test('camera jumps half a screen past 80%', () => assert.strictEqual(E.cameraX(0, 520, 640, 3200), 320));
 test('camera clamps to the level end', () => assert.strictEqual(E.cameraX(2560, 3150, 640, 3200), 2560));
 test('camera follows a respawn far to the left', () => assert.strictEqual(E.cameraX(2560, 40, 640, 3200), 0));
+
+test('a missed shot frees the gun again quickly', () => {
+  const open = ' '.repeat(58);
+  const g = E.newGame([['#'.repeat(60), '#' + open + '#', '#' + open + '#', '#PG' + ' '.repeat(56) + '#', '#'.repeat(60)]]);
+  run(g, { right: true }, 10);
+  run(g, NONE, 1);
+  const ev = run(g, { fire: true }, E.BULLET_LIFE + 2);
+  assert.strictEqual(ev.filter(e => e === 'shoot').length, 2);
+});

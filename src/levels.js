@@ -21,10 +21,10 @@ const end = () => chunk(6, { ...wall({}, 5), 8: [1, 'g  D', 5, '#'] });
 const flat = (n, items = '') => chunk(n, { 8: [0, items] });
 const pit = (w, ch) => chunk(w + 6, { 6: [3, 'g'.repeat(w)] }, '###' + ch.repeat(w) + '###');
 // Three tiers, each climb 2 tiles high, with a clear column beside every tier to jump up through.
-// top: what sits on the top tier ('gg' or 'T'). enemy: a flyer that patrols just under the ceiling.
+// top: what sits on the top tier ('gg' or 'T'). enemy: a flyer at top-tier height, so a shot from there hits it.
 const stairs = (top = 'gg', enemy = false) => chunk(20, {
-  1: enemy ? [0, '#', 10, 'E', 19, '#'] : [],
-  2: [9, top],
+  1: enemy ? [0, '#', 19, '#'] : [],
+  2: enemy ? [0, '#', 3, 'E', 9, top, 19, '#'] : [9, top],
   3: [8, '####'],
   4: [5, 'g', 14, 'g'],
   5: [4, '###', 13, '###'],
